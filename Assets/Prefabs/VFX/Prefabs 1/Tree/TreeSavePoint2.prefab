@@ -63,7 +63,7 @@ MonoBehaviour:
   restoreVfxPrefab: {fileID: 0}
   restoreVfxInstance: {fileID: 1248386107267816810}
   ambientFireflies: {fileID: 2607997703732518464}
-  restoreSound: {fileID: 8300000, guid: cd146c4f38a0c6a48a73535b1ce2bbd4, type: 3}
+  restoreSound: {fileID: 0}
   audioSource: {fileID: 0}
 --- !u!65 &7006082415708870564
 BoxCollider:

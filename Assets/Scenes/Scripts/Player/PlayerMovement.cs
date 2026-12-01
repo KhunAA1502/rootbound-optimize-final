@@ -6,6 +6,7 @@ public class PlayerMovement : MonoBehaviour
 {
     [Header("Movement Settings")]
     [SerializeField] private float moveSpeed = 7f;
+    private float movementSpeedMultiplier = 1f;
 
     [Header("Dash Settings")]
     [SerializeField] private float dashSpeed = 25f;
@@ -42,7 +43,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private bool canTriggerEdgeBumper = false;
 
     public bool CanTriggerEdgeBumper => canTriggerEdgeBumper;
-    public float MoveSpeed => moveSpeed;
+    public float MoveSpeed => moveSpeed * movementSpeedMultiplier;
 
     private Rigidbody rb;
     private Vector2 currentInput;
@@ -184,7 +185,7 @@ public class PlayerMovement : MonoBehaviour
             {
                 // แปลง Input (Vector2) เป็น Vector3 ในโลก 3D
                 Vector3 inputDir = new Vector3(currentInput.x, 0f, currentInput.y).normalized;
-                Vector3 targetVelocity = inputDir * moveSpeed;
+                Vector3 targetVelocity = inputDir * MoveSpeed;
 
                 // 🌟 ระบบ Predictive Wall Slide ตรวจจับสิ่งกีดขวางล่วงหน้า
                 Vector3 castOrigin = transform.position + Vector3.up * -.9f;
@@ -205,7 +206,7 @@ public class PlayerMovement : MonoBehaviour
                         slideDir = wallTangent * Mathf.Sign(dot);
                     }
 
-                    targetVelocity = slideDir * moveSpeed;
+                    targetVelocity = slideDir * MoveSpeed;
 
                     Debug.Log($"<color=green>SphereCast ชน:</color> {hit.collider.name} | WallNormal: {wallNormal}");
                 }
@@ -364,6 +365,11 @@ public class PlayerMovement : MonoBehaviour
     public void SetMoveSpeed(float newSpeed)
     {
         moveSpeed = Mathf.Max(0f, newSpeed);
+    }
+
+    public void SetMovementSpeedMultiplier(float multiplier)
+    {
+        movementSpeedMultiplier = Mathf.Max(0f, multiplier);
     }
 
     public void SetDashEnabled(bool enabled)

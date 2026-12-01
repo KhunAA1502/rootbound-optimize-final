@@ -155,6 +155,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoulderTrap
   maxLifetime: 5
+  rollingSound: {fileID: 0}
   damageDealer: {fileID: 9018688967433805654}
 --- !u!114 &9018688967433805654
 MonoBehaviour:

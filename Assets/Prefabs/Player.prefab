@@ -363,6 +363,12 @@ MonoBehaviour:
   drainTickInterval: 1
   regenPerTick: 10
   regenTickInterval: 0.5
+  lowOxygenPantingClip: {fileID: 8300000, guid: 3304167ed8956eb49b67db43131d5248, type: 3}
+  lowOxygenPantingThreshold: 50
+  criticalOxygenHeartbeatClip: {fileID: 8300000, guid: c6ee5b3bd1f2f5340baec7a10558ab5d, type: 3}
+  criticalOxygenThreshold: 20
+  pantingVolumeDuringHeartbeat: 0.35
+  criticalOxygenMovementMultiplier: 0.65
   onOxygenChanged:
     m_PersistentCalls:
       m_Calls:

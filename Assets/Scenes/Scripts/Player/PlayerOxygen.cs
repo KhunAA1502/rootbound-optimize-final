@@ -30,9 +30,20 @@ public class PlayerOxygen : MonoBehaviour
     private AudioClip lowOxygenPantingClip;
     [SerializeField, Min(0)]
     private int lowOxygenPantingThreshold = 50;
+    [SerializeField]
+    private AudioClip criticalOxygenHeartbeatClip;
+    [SerializeField, Min(0)]
+    private int criticalOxygenThreshold = 20;
+    [SerializeField, Range(0f, 1f)]
+    private float pantingVolumeDuringHeartbeat = 0.35f;
     private AudioSource lowOxygenAudioSource;
-    private bool hasPlayedLowOxygenPanting;
+    private AudioSource criticalOxygenAudioSource;
+    private float lowOxygenAudioDefaultVolume = 1f;
     private bool lowOxygenAudioEnabled = true;
+
+    [Header("Critical Oxygen Movement")]
+    [SerializeField, Range(0.1f, 1f)]
+    private float criticalOxygenMovementMultiplier = 0.65f;
 
     [Header("Post Processing / Global Volume Settings")]
     [SerializeField]
@@ -72,6 +83,7 @@ public class PlayerOxygen : MonoBehaviour
     private bool gameOverTriggered;
     private bool oxygenRegenSuppressedUntilSafeZoneExit;
     private bool isOxygenFrozen = false;
+    private PlayerMovement playerMovement;
 
     // อ้างอิงถึง Override บน Volume Profile
     private Vignette vignette;
@@ -89,6 +101,11 @@ public class PlayerOxygen : MonoBehaviour
         InitPostProcessing();
         SaveOriginalInterval();
         lowOxygenAudioSource = GetComponent<AudioSource>();
+        if (lowOxygenAudioSource != null)
+        {
+            lowOxygenAudioDefaultVolume = lowOxygenAudioSource.volume;
+        }
+        playerMovement = GetComponent<PlayerMovement>();
     }
 
     private void OnValidate()
@@ -101,6 +118,7 @@ public class PlayerOxygen : MonoBehaviour
     {
         onOxygenChanged?.Invoke(currentOxygen, maxOxygen);
         UpdateLowOxygenAudio();
+        UpdateLowOxygenMovement();
         UpdateSafeZoneState(isInSafeZone);
         UpdatePostProcessing();
     }
@@ -207,6 +225,7 @@ public class PlayerOxygen : MonoBehaviour
             currentOxygen = Mathf.Clamp(currentOxygen, 0, maxOxygen);
             onOxygenChanged?.Invoke(currentOxygen, maxOxygen);
             UpdateLowOxygenAudio();
+            UpdateLowOxygenMovement();
             UpdatePostProcessing();
 
             if (currentOxygen <= 0)
@@ -227,6 +246,7 @@ public class PlayerOxygen : MonoBehaviour
                 currentOxygen = Mathf.Clamp(currentOxygen, 0, maxOxygen);
                 onOxygenChanged?.Invoke(currentOxygen, maxOxygen);
                 UpdateLowOxygenAudio();
+                UpdateLowOxygenMovement();
                 UpdatePostProcessing();
             }
             yield return new WaitForSeconds(regenTickInterval);
@@ -244,6 +264,7 @@ public class PlayerOxygen : MonoBehaviour
         currentOxygen = Mathf.Clamp(currentOxygen, 0, maxOxygen);
         onOxygenChanged?.Invoke(currentOxygen, maxOxygen);
         UpdateLowOxygenAudio();
+        UpdateLowOxygenMovement();
         UpdatePostProcessing();
 
         if (currentOxygen <= 0)
@@ -263,7 +284,7 @@ public class PlayerOxygen : MonoBehaviour
             oxygenRoutine = null;
         }
 
-        StopLowOxygenPanting();
+        StopLowOxygenAudio();
         onOxygenDepleted?.Invoke();
 
         // เปลี่ยนสถานะตัวละครเป็น Dead และหยุดแรงเคลื่อนที่ทันที
@@ -334,42 +355,123 @@ public class PlayerOxygen : MonoBehaviour
         }
         onOxygenChanged?.Invoke(currentOxygen, maxOxygen);
         UpdateLowOxygenAudio();
+        UpdateLowOxygenMovement();
         UpdatePostProcessing();
     }
 
     private void UpdateLowOxygenAudio()
     {
-        if (currentOxygen > lowOxygenPantingThreshold)
+        if (!lowOxygenAudioEnabled)
         {
-            StopLowOxygenPanting();
-            hasPlayedLowOxygenPanting = false;
+            StopLowOxygenAudio();
             return;
         }
 
-        if (!lowOxygenAudioEnabled) return;
-        if (hasPlayedLowOxygenPanting) return;
-        hasPlayedLowOxygenPanting = true;
+        bool isCriticalOxygen = currentOxygen <= criticalOxygenThreshold &&
+            criticalOxygenHeartbeatClip != null;
 
-        if (lowOxygenPantingClip == null) return;
-
-        if (lowOxygenAudioSource == null)
+        if (currentOxygen <= lowOxygenPantingThreshold && lowOxygenPantingClip != null)
         {
-            Debug.LogWarning("[PlayerOxygen] ใส่เสียงหอบแล้ว แต่ไม่พบ AudioSource บนผู้เล่น");
-            return;
+            if (lowOxygenAudioSource == null)
+            {
+                lowOxygenAudioSource = GetComponent<AudioSource>();
+                if (lowOxygenAudioSource != null)
+                {
+                    lowOxygenAudioDefaultVolume = lowOxygenAudioSource.volume;
+                }
+            }
+
+            if (lowOxygenAudioSource == null)
+            {
+                Debug.LogWarning("[PlayerOxygen] ใส่เสียงหอบแล้ว แต่ไม่พบ AudioSource บนผู้เล่น");
+            }
+            else
+            {
+                lowOxygenAudioSource.volume = lowOxygenAudioDefaultVolume *
+                    (isCriticalOxygen ? pantingVolumeDuringHeartbeat : 1f);
+                PlayLoopingClip(lowOxygenAudioSource, lowOxygenPantingClip);
+            }
+        }
+        else
+        {
+            StopPantingAudio();
         }
 
-        lowOxygenAudioSource.clip = lowOxygenPantingClip;
-        lowOxygenAudioSource.loop = true;
-        lowOxygenAudioSource.Play();
+        if (isCriticalOxygen)
+        {
+            if (criticalOxygenAudioSource == null)
+            {
+                criticalOxygenAudioSource = gameObject.AddComponent<AudioSource>();
+                criticalOxygenAudioSource.playOnAwake = false;
+                criticalOxygenAudioSource.spatialBlend = lowOxygenAudioSource != null
+                    ? lowOxygenAudioSource.spatialBlend
+                    : 0f;
+                criticalOxygenAudioSource.outputAudioMixerGroup = lowOxygenAudioSource != null
+                    ? lowOxygenAudioSource.outputAudioMixerGroup
+                    : null;
+            }
+
+            criticalOxygenAudioSource.volume = lowOxygenAudioDefaultVolume;
+            PlayLoopingClip(criticalOxygenAudioSource, criticalOxygenHeartbeatClip);
+        }
+        else
+        {
+            StopHeartbeatAudio();
+        }
     }
 
-    private void StopLowOxygenPanting()
+    private void StopLowOxygenAudio()
     {
-        if (lowOxygenAudioSource == null || lowOxygenAudioSource.clip != lowOxygenPantingClip) return;
+        StopPantingAudio();
+        StopHeartbeatAudio();
+    }
 
-        lowOxygenAudioSource.Stop();
-        lowOxygenAudioSource.loop = false;
-        lowOxygenAudioSource.clip = null;
+    private void StopPantingAudio()
+    {
+        if (lowOxygenAudioSource == null) return;
+
+        if (lowOxygenAudioSource.clip == lowOxygenPantingClip)
+        {
+            lowOxygenAudioSource.Stop();
+            lowOxygenAudioSource.loop = false;
+            lowOxygenAudioSource.clip = null;
+        }
+
+        lowOxygenAudioSource.volume = lowOxygenAudioDefaultVolume;
+    }
+
+    private void StopHeartbeatAudio()
+    {
+        if (criticalOxygenAudioSource == null) return;
+
+        criticalOxygenAudioSource.Stop();
+        criticalOxygenAudioSource.loop = false;
+        criticalOxygenAudioSource.clip = null;
+    }
+
+    private static void PlayLoopingClip(AudioSource audioSource, AudioClip clip)
+    {
+        if (audioSource.isPlaying && audioSource.clip == clip) return;
+
+        audioSource.Stop();
+        audioSource.clip = clip;
+        audioSource.loop = true;
+        audioSource.Play();
+    }
+
+    private void UpdateLowOxygenMovement()
+    {
+        if (playerMovement == null)
+        {
+            playerMovement = GetComponent<PlayerMovement>();
+        }
+
+        if (playerMovement == null) return;
+
+        float speedMultiplier = currentOxygen <= criticalOxygenThreshold
+            ? criticalOxygenMovementMultiplier
+            : 1f;
+        playerMovement.SetMovementSpeedMultiplier(speedMultiplier);
     }
 
     public void SetLowOxygenAudioEnabled(bool enabled)
@@ -381,8 +483,7 @@ public class PlayerOxygen : MonoBehaviour
         }
         else
         {
-            StopLowOxygenPanting();
-            hasPlayedLowOxygenPanting = false;
+            StopLowOxygenAudio();
         }
     }
 

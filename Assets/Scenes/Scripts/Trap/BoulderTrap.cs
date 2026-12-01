@@ -5,11 +5,13 @@ public class BoulderTrap : MonoBehaviour
 {
     [Header("การตั้งค่าหินกลิ้ง")]
     [SerializeField] private float maxLifetime = 5f;     // เวลาถอยหลังคืนเข้า Pool (วินาที)
+    [SerializeField] private AudioClip rollingSound;
 
     [Header("อ้างอิง Component")]
     [SerializeField] private DamageDealer damageDealer;   // อ้างอิง DamageDealer ที่ติดอยู่บน Object เดียวกัน
 
     private Rigidbody rb;
+    private AudioSource audioSource;
 
     private void Awake()
     {
@@ -33,6 +35,16 @@ public class BoulderTrap : MonoBehaviour
         // 2. ตั้งเวลาถอยหลัง คืนเข้า Pool เมื่อหมดเวลา
         CancelInvoke(nameof(ReturnToPool));
         Invoke(nameof(ReturnToPool), maxLifetime);
+
+        if (rollingSound != null)
+        {
+            if (audioSource == null) audioSource = GetComponent<AudioSource>();
+            if (audioSource == null) audioSource = gameObject.AddComponent<AudioSource>();
+            audioSource.spatialBlend = 1f;
+            audioSource.clip = rollingSound;
+            audioSource.loop = true;
+            audioSource.Play();
+        }
     }
 
     private void OnDisable()
@@ -41,6 +53,13 @@ public class BoulderTrap : MonoBehaviour
         if (damageDealer != null)
         {
             damageDealer.onHitPlayer.RemoveListener(ReturnToPool);
+        }
+
+        if (audioSource != null)
+        {
+            audioSource.Stop();
+            audioSource.loop = false;
+            audioSource.clip = null;
         }
     }
 

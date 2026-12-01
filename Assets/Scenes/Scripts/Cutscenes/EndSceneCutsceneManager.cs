@@ -58,6 +58,7 @@ public class EndSceneCutsceneManager : MonoBehaviour
 
     [Header("VFX & Audio")]
     [SerializeField] private GameObject treeRestoreVfxPrefab;
+    [SerializeField] private AudioClip leafSproutSound;
     [SerializeField] private Vector3 treeBaseVfxOffset = new Vector3(45.4f, 5.0f, 44.5f);
     [SerializeField] private Vector3 treeCanopyVfxOffset = new Vector3(45.4f, 20.0f, 44.5f);
 
@@ -427,6 +428,7 @@ public class EndSceneCutsceneManager : MonoBehaviour
         // Animate leaf sprouting by smoothly lowering _Cutoff
         if (leafMaterialInstance != null)
         {
+            PlayLeafSproutSound();
             elapsed = 0f;
             while (elapsed < leafSproutDuration)
             {
@@ -465,6 +467,16 @@ public class EndSceneCutsceneManager : MonoBehaviour
         // Step 7: Transition to CutsceneEnd (No Victory UI)
         // -------------------------------------------------------------
         yield return StartCoroutine(FadeToEndingCutscene());
+    }
+
+    private void PlayLeafSproutSound()
+    {
+        if (leafSproutSound == null) return;
+
+        AudioSource audioSource = GetComponent<AudioSource>();
+        if (audioSource == null) audioSource = gameObject.AddComponent<AudioSource>();
+        audioSource.playOnAwake = false;
+        audioSource.PlayOneShot(leafSproutSound);
     }
 
     private IEnumerator FadeToEndingCutscene()

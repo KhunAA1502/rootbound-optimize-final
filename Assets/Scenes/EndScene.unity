@@ -10814,6 +10814,7 @@ MonoBehaviour:
   bloomedLeafCutoff: 0.23
   leafSproutDuration: 4.5
   treeRestoreVfxPrefab: {fileID: 2670574289581990099, guid: 41755ff671e6b45428d8e0129bac65dc, type: 3}
+  leafSproutSound: {fileID: 8300000, guid: 79c16adce3f15c5408a6126a99e05c01, type: 3}
   treeBaseVfxOffset: {x: 45.4, y: 5, z: 44.5}
   treeCanopyVfxOffset: {x: 45.4, y: 20, z: 44.5}
   endingCutsceneSceneName: cutscene End

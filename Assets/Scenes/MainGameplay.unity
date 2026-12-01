@@ -220284,10 +220284,18 @@ PrefabInstance:
     - target: {fileID: 7424525292643747143, guid: 0cf3a34530b63dd4fb7041e140f4a871, type: 3}
       propertyPath: lowOxygenPantingClip
       value: 
-      objectReference: {fileID: 8300000, guid: 3304167ed8956eb49b67db43131d5248, type: 3}
+      objectReference: {fileID: 8300000, guid: e9be43fdbe209744dbbc6526564360a1, type: 3}
     - target: {fileID: 7424525292643747143, guid: 0cf3a34530b63dd4fb7041e140f4a871, type: 3}
       propertyPath: maxVignetteIntensity
       value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 7424525292643747143, guid: 0cf3a34530b63dd4fb7041e140f4a871, type: 3}
+      propertyPath: criticalOxygenHeartbeatClip
+      value: 
+      objectReference: {fileID: 8300000, guid: c6ee5b3bd1f2f5340baec7a10558ab5d, type: 3}
+    - target: {fileID: 7424525292643747143, guid: 0cf3a34530b63dd4fb7041e140f4a871, type: 3}
+      propertyPath: criticalOxygenMovementMultiplier
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 7424525292643747143, guid: 0cf3a34530b63dd4fb7041e140f4a871, type: 3}
       propertyPath: onOxygenChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -220379,9 +220387,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 560126903}
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7399681728046030868, guid: 0cf3a34530b63dd4fb7041e140f4a871, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 999450188}
     - targetCorrespondingSourceObject: {fileID: 7399681728046030868, guid: 0cf3a34530b63dd4fb7041e140f4a871, type: 3}
       insertIndex: -1
       addedObject: {fileID: 999450200}
@@ -240711,7 +240716,6 @@ MonoBehaviour:
   promptOffset: {x: 0, y: 1.35, z: -0.35}
   keycapSprite: {fileID: 21300000, guid: b04f01fc62e73f4479d30640b37eae8b, type: 3}
   promptFont: {fileID: 11400000, guid: a2e1a7160a24d9d4c97cc2907e081326, type: 2}
-  overlayUiMaterial: {fileID: 0}
 --- !u!65 &569659385
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -423509,27 +423513,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 7399681728046030868, guid: 0cf3a34530b63dd4fb7041e140f4a871, type: 3}
   m_PrefabInstance: {fileID: 524994146}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &999450188
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 999450175}
-  m_Material: {fileID: 13400000, guid: 0b30567a7428148c4b79796e0f46c11b, type: 2}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 0.3618374, y: 0.95, z: 0.04243374}
-  m_Center: {x: -0.01854992, y: 0.02, z: 0.030244827}
 --- !u!81 &999450200
 AudioListener:
   m_ObjectHideFlags: 0
@@ -521558,7 +521541,6 @@ MonoBehaviour:
   promptOffset: {x: 0, y: 1.35, z: -0.35}
   keycapSprite: {fileID: 21300000, guid: b04f01fc62e73f4479d30640b37eae8b, type: 3}
   promptFont: {fileID: 11400000, guid: a2e1a7160a24d9d4c97cc2907e081326, type: 2}
-  overlayUiMaterial: {fileID: 0}
 --- !u!65 &1229591189
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -549501,7 +549483,7 @@ MonoBehaviour:
   waterDropSprite: {fileID: 21300000, guid: 467954eee07b32c498bedcbca78f0f7d, type: 3}
   wateringVfxPrefab: {fileID: 7333016735509256934, guid: 621bd1199c25b934fb596db420b1a030, type: 3}
   uiFont: {fileID: 11400000, guid: a2e1a7160a24d9d4c97cc2907e081326, type: 2}
-  waterPourSound: {fileID: 8300000, guid: 52ac4812dc7ab894e9748300b59c8d05, type: 3}
+  waterPourSound: {fileID: 8300000, guid: 848022e8cec8a5b4b98bbd8114c4a07c, type: 3}
   initialHoldBeforeZoom: 0.5
   zoomInDuration: 1.4
   zoomOutDuration: 5
@@ -549515,7 +549497,7 @@ MonoBehaviour:
   bloomShowcaseDuration: 1.2
   letterboxBarHeight: 35
   startingOxygen: 20
-  tutorialMoveSpeed: 2.5
+  tutorialMoveSpeed: 5
   restoreNormalMoveSpeedAfterTutorial: 1
   allowEnterToSkip: 0
   skipTutorialButton: {fileID: 0}
@@ -679299,7 +679281,6 @@ MonoBehaviour:
   promptOffset: {x: 0, y: 1.35, z: -0.35}
   keycapSprite: {fileID: 21300000, guid: b04f01fc62e73f4479d30640b37eae8b, type: 3}
   promptFont: {fileID: 11400000, guid: a2e1a7160a24d9d4c97cc2907e081326, type: 2}
-  overlayUiMaterial: {fileID: 0}
 --- !u!65 &1615382090
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -889312,6 +889293,7 @@ GameObject:
   - component: {fileID: 177394684801703889}
   - component: {fileID: 1005115433391969142}
   - component: {fileID: 7006082415454352861}
+  - component: {fileID: 7006082415454352862}
   m_Layer: 0
   m_Name: TreeSavePoint2
   m_TagString: Untagged
@@ -890596,8 +890578,8 @@ MonoBehaviour:
   restoreVfxPrefab: {fileID: 0}
   restoreVfxInstance: {fileID: 1248386107717943059}
   ambientFireflies: {fileID: 2607997704188902457}
-  restoreSound: {fileID: 8300000, guid: cd146c4f38a0c6a48a73535b1ce2bbd4, type: 3}
-  audioSource: {fileID: 0}
+  restoreSound: {fileID: 8300000, guid: 79c16adce3f15c5408a6126a99e05c01, type: 3}
+  audioSource: {fileID: 7006082415454352862}
 --- !u!199 &1024499800664606109
 ParticleSystemRenderer:
   serializedVersion: 7
@@ -913590,6 +913572,103 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 3.8, y: 3, z: 3.8}
   m_Center: {x: 0, y: 1.5, z: 0}
+--- !u!82 &7006082415454352862
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 141551605438781244}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!4 &7014071828526110123
 Transform:
   m_ObjectHideFlags: 0

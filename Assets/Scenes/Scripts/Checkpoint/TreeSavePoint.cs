@@ -428,11 +428,6 @@ public class TreeSavePoint : MonoBehaviour
             ambientFireflies.Play(true);
         }
 
-        if (restoreSound != null)
-        {
-            if (audioSource == null) audioSource = GetComponent<AudioSource>();
-            if (audioSource != null) audioSource.PlayOneShot(restoreSound);
-        }
     }
 
     private void SaveGame()
@@ -502,6 +497,8 @@ public class TreeSavePoint : MonoBehaviour
 
         if (canopyVisualTransform != null) canopyVisualTransform.localScale = canopyBaseScale * 0.05f;
         if (glowBudsTransform != null) glowBudsTransform.localScale = glowBudsBaseScale * 0.05f;
+        PlayRestoreSound();
+
         if (bloomAuraObj != null)
         {
             bloomAuraObj.SetActive(true);
@@ -541,6 +538,21 @@ public class TreeSavePoint : MonoBehaviour
         if (bloomAuraObj != null) bloomAuraObj.transform.localScale = auraBaseScale;
         if (bloomPointLight != null) bloomPointLight.intensity = baseBloomLightIntensity;
         canopyBloomRoutine = null;
+    }
+
+    private void PlayRestoreSound()
+    {
+        if (restoreSound == null) return;
+
+        if (audioSource == null) audioSource = GetComponent<AudioSource>();
+        if (audioSource == null)
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+            audioSource.playOnAwake = false;
+            audioSource.spatialBlend = 1f;
+        }
+
+        audioSource.PlayOneShot(restoreSound);
     }
 
     private void FindVisualReferences()
