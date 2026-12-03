@@ -60,6 +60,16 @@ public class PlayerHealth : MonoBehaviour
     /// </summary>
     public void TakeDamage(int damageAmount)
     {
+        TakeDamage(damageAmount, false);
+    }
+
+    public void TakeHeavyDamage(int damageAmount)
+    {
+        TakeDamage(damageAmount, true);
+    }
+
+    private void TakeDamage(int damageAmount, bool heavyReaction)
+    {
         if (isInvulnerable || currentHealth <= 0) return;
 
         currentHealth -= damageAmount;
@@ -75,9 +85,71 @@ public class PlayerHealth : MonoBehaviour
         else
         {
             PlaySound(hurtSound);
-            if (playerAnim != null) playerAnim.TriggerInjured();
-            StartCoroutine(InvulnerabilityRoutine());
+            StartCoroutine(heavyReaction
+                ? HeavyHitReactionRoutine()
+                : InjuredReactionRoutine());
         }
+    }
+
+    private IEnumerator InjuredReactionRoutine()
+    {
+        isInvulnerable = true;
+
+        PlayerController controller = GetComponent<PlayerController>();
+        if (controller != null)
+            controller.SetActionState(PlayerActionState.Injured);
+
+        if (playerAnim != null)
+            playerAnim.TriggerInjured();
+
+        float animLength = playerAnim != null
+            ? playerAnim.GetAnimationLength("injured")
+            : 0f;
+
+        if (animLength <= 0f) animLength = invulnerabilityDuration;
+        yield return new WaitForSeconds(animLength);
+
+        isInvulnerable = false;
+
+        if (controller != null &&
+            controller.CurrentActionState == PlayerActionState.Injured)
+            controller.SetActionState(PlayerActionState.Normal);
+    }
+
+    private IEnumerator HeavyHitReactionRoutine()
+    {
+        isInvulnerable = true;
+
+        PlayerController controller = GetComponent<PlayerController>();
+        if (controller != null)
+            controller.SetActionState(PlayerActionState.Falldown);
+
+        if (playerAnim != null)
+            playerAnim.TriggerFalldown();
+
+        float fallLength = playerAnim != null
+            ? playerAnim.GetAnimationLength("falldown")
+            : 0f;
+
+        if (fallLength <= 0f) fallLength = 1f;
+        yield return new WaitForSeconds(fallLength);
+        yield return new WaitForSeconds(1f);
+
+        if (playerAnim != null)
+            playerAnim.TriggerGetup();
+
+        float getupLength = playerAnim != null
+            ? playerAnim.GetAnimationLength("getup")
+            : 0f;
+
+        if (getupLength <= 0f) getupLength = 1f;
+        yield return new WaitForSeconds(getupLength);
+
+        isInvulnerable = false;
+
+        if (controller != null &&
+            controller.CurrentActionState == PlayerActionState.Falldown)
+            controller.SetActionState(PlayerActionState.Normal);
     }
 
     public void ApplyDamageOverTime(int damagePerTick, float tickInterval, int tickCount)
@@ -121,7 +193,7 @@ public class PlayerHealth : MonoBehaviour
             }
             else
             {
-                if (playerAnim != null) playerAnim.TriggerInjured();
+                StartCoroutine(InjuredReactionRoutine());
             }
         }
 
@@ -179,6 +251,7 @@ public class PlayerHealth : MonoBehaviour
         if (controller != null)
         {
             controller.SetActionState(PlayerActionState.Dead);
+            controller.FreezeForDeath();
         }
 
         StartCoroutine(RespawnRoutine());

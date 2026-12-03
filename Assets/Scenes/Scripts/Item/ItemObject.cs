@@ -46,7 +46,10 @@ public class ItemObject : MonoBehaviour
         // 🔊 เล่นเสียงเก็บไอเทม ณ ตำแหน่งของไอเทม
         if (pickupSFX != null)
         {
-            AudioSource.PlayClipAtPoint(pickupSFX, transform.position, soundVolume);
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlaySfxClipAtPoint(pickupSFX, transform.position, soundVolume);
+            else
+                AudioSource.PlayClipAtPoint(pickupSFX, transform.position, soundVolume);
         }
 
         if (playerInventory != null) playerInventory.AddItem(itemData);

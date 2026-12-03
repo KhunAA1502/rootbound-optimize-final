@@ -107,7 +107,10 @@ public class ArrowTrap : MonoBehaviour
         }
         else
         {
-            AudioSource.PlayClipAtPoint(shootSound, spawnPoint.position);
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlaySfxClipAtPoint(shootSound, spawnPoint.position);
+            else
+                AudioSource.PlayClipAtPoint(shootSound, spawnPoint.position);
         }
     }
 

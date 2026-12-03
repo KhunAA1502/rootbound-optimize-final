@@ -1848,8 +1848,8 @@ public class MainMenuUIController : MonoBehaviour
         {
             masterVolumeSlider.onValueChanged.AddListener(val =>
             {
-                AudioListener.volume = val;
                 PlayerPrefs.SetFloat("MasterVolume", val);
+                if (AudioManager.Instance != null) AudioManager.Instance.UpdateMasterVolume(val);
                 UpdateVolumePercentText(masterVolumeText, val);
             });
             AddHoverTrigger(masterVolumeSlider.gameObject, () => SelectSettingsItem(0));
@@ -1960,11 +1960,12 @@ public class MainMenuUIController : MonoBehaviour
         UpdateVolumePercentText(bgmVolumeText, bgm);
         UpdateVolumePercentText(sfxVolumeText, sfx);
 
-        AudioListener.volume = master;
         if (AudioManager.Instance != null)
         {
+            AudioManager.Instance.UpdateMasterVolume(master);
             AudioManager.Instance.UpdateBGMVolume(bgm);
             AudioManager.Instance.UpdateSFXVolume(sfx);
+            AudioManager.Instance.RouteAllSceneSources();
         }
 
         controllerVibration = PlayerPrefs.GetInt("Controller_Vibration", 1) == 1;

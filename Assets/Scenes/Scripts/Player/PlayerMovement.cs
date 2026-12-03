@@ -317,6 +317,23 @@ public class PlayerMovement : MonoBehaviour
         rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
     }
 
+    public void StopMovement()
+    {
+        currentInput = Vector2.zero;
+        isDashing = false;
+        rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
+    }
+
+    public void FreezeForDeath()
+    {
+        isClimbing = false;
+        isDashing = false;
+        currentInput = Vector2.zero;
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+        rb.useGravity = false;
+    }
+
     public void ResetAfterRespawn()
     {
         isClimbing = false;

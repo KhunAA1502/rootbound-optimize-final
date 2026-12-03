@@ -12,6 +12,8 @@ public class PlayerAnimation : MonoBehaviour
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
     private static readonly int DashHash = Animator.StringToHash("Dash");
     private static readonly int InjuredHash = Animator.StringToHash("Injured");
+    private static readonly int FalldownHash = Animator.StringToHash("Falldown");
+    private static readonly int GetupHash = Animator.StringToHash("Getup");
     private static readonly int DeadHash = Animator.StringToHash("Dead");
     private static readonly int PickupHash = Animator.StringToHash("Pickup");
     private static readonly int IsClimbingHash = Animator.StringToHash("IsClimbing"); // 🪜 บันทึก Hash ท่าปีน
@@ -43,6 +45,14 @@ private static readonly int IdleStateHash = Animator.StringToHash("Idle");
 
         if ((playerController != null && playerController.CurrentActionState == PlayerActionState.Dead)
             || (playerOxygen != null && playerOxygen.CurrentOxygen <= 0))
+        {
+            animator.SetFloat(SpeedHash, 0f);
+            return;
+        }
+
+        if (playerController != null &&
+            (playerController.CurrentActionState == PlayerActionState.Injured ||
+             playerController.CurrentActionState == PlayerActionState.Falldown))
         {
             animator.SetFloat(SpeedHash, 0f);
             return;
@@ -121,6 +131,34 @@ private static readonly int IdleStateHash = Animator.StringToHash("Idle");
     public void TriggerInjured()
     {
         if (animator != null) animator.SetTrigger(InjuredHash);
+    }
+
+    public void TriggerFalldown()
+    {
+        if (animator != null) animator.SetTrigger(FalldownHash);
+    }
+
+    public void TriggerGetup()
+    {
+        if (animator != null) animator.SetTrigger(GetupHash);
+    }
+
+    public float GetAnimationLength(params string[] names)
+    {
+        if (animator == null || animator.runtimeAnimatorController == null) return 0f;
+
+        AnimationClip[] clips = animator.runtimeAnimatorController.animationClips;
+        foreach (AnimationClip clip in clips)
+        {
+            string clipName = clip.name.ToLowerInvariant();
+            foreach (string name in names)
+            {
+                if (clipName.Contains(name.ToLowerInvariant()))
+                    return clip.length;
+            }
+        }
+
+        return 0f;
     }
 
     public void TriggerDeath()

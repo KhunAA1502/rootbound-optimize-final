@@ -122,15 +122,17 @@ public class SpikeTrapBase : MonoBehaviour
             }
         }
 
-        float sfxScale = PlayerPrefs.GetFloat("SFXVolume", 0.8f);
-
         if (audioSource != null && audioSource.enabled && audioSource.gameObject.activeInHierarchy)
         {
-            audioSource.PlayOneShot(clipToPlay, sfxScale);
+            AudioManager.Instance?.RouteSourceToSfx(audioSource);
+            audioSource.PlayOneShot(clipToPlay);
         }
         else
         {
-            AudioSource.PlayClipAtPoint(clipToPlay, transform.position, sfxScale);
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlaySfxClipAtPoint(clipToPlay, transform.position);
+            else
+                AudioSource.PlayClipAtPoint(clipToPlay, transform.position);
         }
     }
 

@@ -84,10 +84,20 @@ public class PlayerController : MonoBehaviour
         if (currentActionState == PlayerActionState.Dead)
         {
             StopFootstepSound();
+            FreezeForDeath();
             return;
         }
 
-        HandleDashState();
+        if (currentActionState != PlayerActionState.Injured &&
+            currentActionState != PlayerActionState.Falldown)
+        {
+            HandleDashState();
+        }
+        else
+        {
+            StopFootstepSound();
+            dashCooldownTimer = Mathf.Max(0f, dashCooldownTimer - Time.deltaTime);
+        }
         CheckFallingState();
 
         // เช็คสถานะหลักของตัวละคร
@@ -126,6 +136,13 @@ public class PlayerController : MonoBehaviour
                     break;
                 }
                 StopFootstepSound();
+                break;
+
+            case PlayerActionState.Injured:
+            case PlayerActionState.Falldown:
+                StopFootstepSound();
+                if (movement != null)
+                    movement.StopMovement();
                 break;
 
             case PlayerActionState.Dead:
@@ -292,6 +309,19 @@ public class PlayerController : MonoBehaviour
         }
 
         enabled = true;
+    }
+
+    public void FreezeForDeath()
+    {
+        isDashing = false;
+        dashTimer = 0f;
+        dashDirection = Vector3.zero;
+
+        if (inputHandler != null)
+            inputHandler.ResetInputState();
+
+        if (movement != null)
+            movement.FreezeForDeath();
     }
 
     private void PlaySound(AudioClip clip)

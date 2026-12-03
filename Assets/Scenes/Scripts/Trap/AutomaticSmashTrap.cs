@@ -37,6 +37,10 @@ public class AutomaticSmashTrap : MonoBehaviour
             audioSource = GetComponent<AudioSource>();
         }
 
+        DamageDealer damageDealer = GetComponent<DamageDealer>();
+        if (damageDealer != null)
+            damageDealer.SetHeavyHitReaction(true);
+
         StartCoroutine(TrapLoop());
     }
 
@@ -115,7 +119,10 @@ public class AutomaticSmashTrap : MonoBehaviour
         }
         else
         {
-            AudioSource.PlayClipAtPoint(smashSound, transform.position);
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlaySfxClipAtPoint(smashSound, transform.position);
+            else
+                AudioSource.PlayClipAtPoint(smashSound, transform.position);
         }
     }
 

@@ -1,18 +1,28 @@
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance { get; private set; }
 
+    [Header("Audio Mixer")]
+    [SerializeField] private AudioMixer audioMixer;
+    [SerializeField] private AudioMixerGroup bgmMixerGroup;
+    [SerializeField] private AudioMixerGroup sfxMixerGroup;
+
     [Header("BGM Settings")]
-    [SerializeField] private AudioSource bgmSource; // ลาก AudioSource สำหรับเพลงประกอบมาใส่
+    [SerializeField] private AudioSource bgmSource;
 
     [Header("SFX Sources (Multiple Support)")]
-    [SerializeField] private AudioSource[] sfxSources; // ลาก AudioSource ทั้งหมดของผู้เล่นมาใส่ที่นี่ (เช่น SFX, Footstep, Voice)
+    [SerializeField] private AudioSource[] sfxSources;
+
+    private const string MasterParam = "MasterVolume";
+    private const string BgmParam = "BGMVolume";
+    private const string SfxParam = "SFXVolume";
+    private const float MinDb = -80f;
 
     private void Awake()
     {
-        // ทำเป็น Singleton เพื่อให้คงอยู่ข้ามฉาก
         if (Instance == null)
         {
             Instance = this;
@@ -27,51 +37,134 @@ public class AudioManager : MonoBehaviour
         LoadVolumeSettings();
     }
 
-    // โหลดค่าเสียงที่ผู้เล่นเคยปรับไว้จาก PlayerPrefs เมื่อเริ่มเกม
     public void LoadVolumeSettings()
     {
         float masterVolume = PlayerPrefs.GetFloat("MasterVolume", 1.0f);
         float bgmVolume = PlayerPrefs.GetFloat("BGMVolume", 0.8f);
         float sfxVolume = PlayerPrefs.GetFloat("SFXVolume", 0.8f);
 
-        // ควบคุมเสียงรวมทั้งหมดผ่าน AudioListener
-        AudioListener.volume = masterVolume;
-
-        // ตั้งค่าเสียงเพลง (BGM)
-        if (bgmSource != null)
-        {
-            bgmSource.volume = bgmVolume;
-        }
-
-        // ตั้งค่ากลุ่มเสียงเอฟเฟกต์ (SFX ทุกตัว)
+        ResolveMixerGroups();
+        RouteSources();
+        UpdateMasterVolume(masterVolume);
+        UpdateBGMVolume(bgmVolume);
         UpdateSFXVolume(sfxVolume);
     }
 
-    // ฟังก์ชันเรียกเมื่อมีการเลื่อนสไลเดอร์ BGM
+    public void UpdateMasterVolume(float volume)
+    {
+        SetMixerVolume(MasterParam, volume);
+        PlayerPrefs.SetFloat("MasterVolume", volume);
+        PlayerPrefs.Save();
+    }
+
     public void UpdateBGMVolume(float volume)
     {
-        if (bgmSource != null)
-        {
-            bgmSource.volume = volume;
-        }
+        SetMixerVolume(BgmParam, volume);
         PlayerPrefs.SetFloat("BGMVolume", volume);
         PlayerPrefs.Save();
     }
 
-    // ฟังก์ชันเรียกเมื่อมีการเลื่อนสไลเดอร์ SFX (จะวนลูปปรับ AudioSource ทุกตัวในอาเรย์)
     public void UpdateSFXVolume(float volume)
     {
-        if (sfxSources != null)
-        {
-            foreach (var source in sfxSources)
-            {
-                if (source != null)
-                {
-                    source.volume = volume;
-                }
-            }
-        }
+        SetMixerVolume(SfxParam, volume);
         PlayerPrefs.SetFloat("SFXVolume", volume);
         PlayerPrefs.Save();
+    }
+
+    public void RouteSourceToBgm(AudioSource source)
+    {
+        ResolveMixerGroups();
+        if (source != null && bgmMixerGroup != null)
+            source.outputAudioMixerGroup = bgmMixerGroup;
+    }
+
+    public void RouteSourceToSfx(AudioSource source)
+    {
+        ResolveMixerGroups();
+        if (source != null && sfxMixerGroup != null)
+            source.outputAudioMixerGroup = sfxMixerGroup;
+    }
+
+    public void RouteAllSceneSources()
+    {
+        ResolveMixerGroups();
+        RouteSources();
+    }
+
+    public void PlaySfxClipAtPoint(AudioClip clip, Vector3 position, float volume = 1f)
+    {
+        if (clip == null) return;
+
+        ResolveMixerGroups();
+        GameObject temporarySourceObject = new GameObject("Temporary SFX");
+        temporarySourceObject.transform.position = position;
+        AudioSource temporarySource = temporarySourceObject.AddComponent<AudioSource>();
+        temporarySource.clip = clip;
+        temporarySource.volume = volume;
+        temporarySource.spatialBlend = 1f;
+        temporarySource.outputAudioMixerGroup = sfxMixerGroup;
+        temporarySource.Play();
+        Destroy(temporarySourceObject, clip.length + 0.1f);
+    }
+
+    private void ResolveMixerGroups()
+    {
+        if (audioMixer == null)
+            audioMixer = FindFirstObjectByType<AudioMixer>();
+
+        if (audioMixer == null) return;
+
+        if (bgmMixerGroup == null)
+            bgmMixerGroup = FindMixerGroup("BGM");
+
+        if (sfxMixerGroup == null)
+            sfxMixerGroup = FindMixerGroup("SFX");
+    }
+
+    private AudioMixerGroup FindMixerGroup(string groupName)
+    {
+        AudioMixerGroup[] groups = audioMixer.FindMatchingGroups(groupName);
+        return groups != null && groups.Length > 0 ? groups[0] : null;
+    }
+
+    private void RouteSources()
+    {
+        if (bgmSource != null)
+            RouteSourceToBgm(bgmSource);
+
+        if (sfxSources != null)
+        {
+            foreach (AudioSource source in sfxSources)
+                RouteSourceToSfx(source);
+        }
+
+        AudioSource[] sceneSources = FindObjectsByType<AudioSource>(
+            FindObjectsInactive.Include,
+            FindObjectsSortMode.None);
+
+        foreach (AudioSource source in sceneSources)
+        {
+            if (source == null || source.outputAudioMixerGroup != null) continue;
+
+            string name = source.gameObject.name;
+            bool isBgm = name.IndexOf("BGM", System.StringComparison.OrdinalIgnoreCase) >= 0
+                      || name.IndexOf("Music", System.StringComparison.OrdinalIgnoreCase) >= 0;
+
+            if (isBgm)
+                RouteSourceToBgm(source);
+            else
+                RouteSourceToSfx(source);
+        }
+    }
+
+    private void SetMixerVolume(string parameterName, float normalizedVolume)
+    {
+        if (audioMixer == null) return;
+
+        float db = normalizedVolume <= 0.0001f
+            ? MinDb
+            : Mathf.Log10(normalizedVolume) * 20f;
+
+        audioMixer.SetFloat(parameterName, db);
     }
 }

@@ -8,11 +8,17 @@ public class DamageDealer : MonoBehaviour
 
     [Header("Smash Trap Settings")]
     [SerializeField] private bool checkTopSmash = true;
+    [SerializeField] private bool heavyHitReaction = false;
 
     public UnityEvent onHitPlayer;
 
     private float spawnTime;
     private BoxCollider myCollider;
+
+    public void SetHeavyHitReaction(bool heavy)
+    {
+        heavyHitReaction = heavy;
+    }
 
     private void Start()
     {
@@ -52,7 +58,10 @@ public class DamageDealer : MonoBehaviour
                 // ถ้า isTrigger เปิดอยู่ (กำลังทุบ) และชนผู้เล่น -> ทำดาเมจ
                 if (myCollider != null && myCollider.isTrigger)
                 {
-                    playerHealth.TakeDamage(damageAmount);
+                    if (heavyHitReaction)
+                        playerHealth.TakeHeavyDamage(damageAmount);
+                    else
+                        playerHealth.TakeDamage(damageAmount);
                     onHitPlayer?.Invoke();
                     Debug.Log("[DamageDealer] ✅ หินเปิด Trigger ทับผู้เล่น ทำดาเมจสำเร็จ!");
                 }
@@ -63,7 +72,10 @@ public class DamageDealer : MonoBehaviour
             }
             else
             {
-                playerHealth.TakeDamage(damageAmount);
+                if (heavyHitReaction)
+                    playerHealth.TakeHeavyDamage(damageAmount);
+                else
+                    playerHealth.TakeDamage(damageAmount);
                 onHitPlayer?.Invoke();
             }
             return;

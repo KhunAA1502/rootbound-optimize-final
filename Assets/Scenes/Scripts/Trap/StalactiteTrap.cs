@@ -166,7 +166,7 @@ public class StalactiteTrap : MonoBehaviour
                 DamageDealer dealer = GetComponent<DamageDealer>();
                 int damage = dealer != null ? 25 : 25; // ปรับแต่งค่าดาเมจตามต้องการ
 
-                playerHealth.TakeDamage(damage);
+                playerHealth.TakeHeavyDamage(damage);
                 Debug.Log($"[StalactiteTrap] หินร่วงชนผู้เล่น ทำดาเมจ: {damage}");
                 break;
             }

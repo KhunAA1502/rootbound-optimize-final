@@ -387,6 +387,9 @@ public class PlayerOxygen : MonoBehaviour
             }
             else
             {
+                if (AudioManager.Instance != null)
+                    AudioManager.Instance.RouteSourceToSfx(lowOxygenAudioSource);
+
                 lowOxygenAudioSource.volume = lowOxygenAudioDefaultVolume *
                     (isCriticalOxygen ? pantingVolumeDuringHeartbeat : 1f);
                 PlayLoopingClip(lowOxygenAudioSource, lowOxygenPantingClip);

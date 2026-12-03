@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
 public class BoulderTrap : MonoBehaviour
@@ -22,6 +22,8 @@ public class BoulderTrap : MonoBehaviour
         {
             damageDealer = GetComponent<DamageDealer>();
         }
+        if (damageDealer != null)
+            damageDealer.SetHeavyHitReaction(true);
     }
 
     private void OnEnable()

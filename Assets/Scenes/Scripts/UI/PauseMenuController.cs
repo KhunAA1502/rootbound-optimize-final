@@ -665,44 +665,12 @@ public class PauseMenuController : MonoBehaviour
 
     private void ApplyVolumesToSceneAudio(float master, float bgm, float sfx)
     {
-        AudioListener.volume = master;
-
         if (AudioManager.Instance != null)
         {
+            AudioManager.Instance.UpdateMasterVolume(master);
             AudioManager.Instance.UpdateBGMVolume(bgm);
             AudioManager.Instance.UpdateSFXVolume(sfx);
-        }
-
-        AudioSource[] allSources = FindObjectsByType<AudioSource>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-        for (int i = 0; i < allSources.Length; i++)
-        {
-            AudioSource source = allSources[i];
-            if (source == null) continue;
-
-            if (!initialSourceVolumes.TryGetValue(source, out float baseVol))
-            {
-                baseVol = source.volume;
-                initialSourceVolumes[source] = baseVol;
-            }
-
-            if (source == audioSource)
-            {
-                source.volume = baseVol * sfx;
-                continue;
-            }
-
-            string goName = source.gameObject.name;
-            bool isBgm = goName.IndexOf("BGM", System.StringComparison.OrdinalIgnoreCase) >= 0
-                      || goName.IndexOf("Music", System.StringComparison.OrdinalIgnoreCase) >= 0;
-
-            if (isBgm)
-            {
-                source.volume = (baseVol <= 0.001f ? 0.5f : baseVol) * bgm;
-            }
-            else
-            {
-                source.volume = baseVol * sfx;
-            }
+            AudioManager.Instance.RouteAllSceneSources();
         }
     }
 
