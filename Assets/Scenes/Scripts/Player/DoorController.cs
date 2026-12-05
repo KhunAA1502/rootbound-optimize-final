@@ -39,6 +39,8 @@ public class DoorController : MonoBehaviour
     [Header("Audio")]
     public AudioClip keyUnlockSfx;
     public AudioClip doorOpenSfx;
+    [SerializeField] private AudioClip doorSlideSfx;
+    [SerializeField, Min(0f)] private float doorSlideSoundDelay = 0.12f;
     private AudioSource audioSource;
 
     [Header("Victory Settings")]
@@ -168,6 +170,8 @@ public class DoorController : MonoBehaviour
             audioSource.playOnAwake = false;
             audioSource.spatialBlend = 0.5f;
         }
+
+        AudioManager.Instance?.RouteSourceToSfx(audioSource);
 
         if (keyUnlockSfx == null)
         {
@@ -483,10 +487,17 @@ public class DoorController : MonoBehaviour
         }
 
         float elapsed = 0f;
+        bool playedDoorSlideAudio = false;
         while (elapsed < openDuration)
         {
             elapsed += Time.deltaTime;
             float t = Mathf.SmoothStep(0f, 1f, elapsed / openDuration);
+
+            if (!playedDoorSlideAudio && elapsed >= doorSlideSoundDelay)
+            {
+                PlayDoorSlideAudio();
+                playedDoorSlideAudio = true;
+            }
 
             if (isDoubleDoor)
             {
@@ -505,6 +516,11 @@ public class DoorController : MonoBehaviour
             }
 
             yield return null;
+        }
+
+        if (!playedDoorSlideAudio)
+        {
+            PlayDoorSlideAudio();
         }
 
         if (isDoubleDoor)
@@ -609,6 +625,14 @@ public class DoorController : MonoBehaviour
             {
                 audioSource.PlayOneShot(unlockClip);
             }
+        }
+    }
+
+    private void PlayDoorSlideAudio()
+    {
+        if (audioSource != null && doorSlideSfx != null)
+        {
+            audioSource.PlayOneShot(doorSlideSfx);
         }
     }
 

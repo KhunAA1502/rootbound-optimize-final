@@ -233,7 +233,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DamageDealer
   damageAmount: 10
   wallHitDelay: 0.05
-  checkTopSmash: 1
+  checkTopSmash: 0
+  heavyHitReaction: 0
   onHitPlayer:
     m_PersistentCalls:
       m_Calls: []

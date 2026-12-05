@@ -83,6 +83,7 @@ public class WorldTreeRootInteraction : MonoBehaviour
 
     private Transform playerTransform;
     private GameObject playerRootObject;
+    private Animator playerAnimator;
     private PlayerMovement playerMovement;
     private PlayerInputHandler playerInputHandler;
     private Camera mainCamera;
@@ -291,6 +292,7 @@ public class WorldTreeRootInteraction : MonoBehaviour
         {
             playerRootObject = playerObj;
             playerTransform = playerObj.transform;
+            playerAnimator = playerObj.GetComponentInChildren<Animator>(true);
             playerMovement = playerObj.GetComponentInParent<PlayerMovement>();
             if (playerMovement == null) playerMovement = playerObj.GetComponent<PlayerMovement>();
             playerInputHandler = playerObj.GetComponentInParent<PlayerInputHandler>();
@@ -662,6 +664,7 @@ public class WorldTreeRootInteraction : MonoBehaviour
         rt.sizeDelta = Vector2.zero;
 
         // Upward Pulling Animation Loop ("ทำให้เหมือนมีอะไรดึง Player ขึ้นไปข้างบน")
+        PlayFloatingAnimation();
         Vector3 startPos = playerTransform != null ? playerTransform.position : Vector3.zero;
         float ascendElapsed = 0f;
 
@@ -718,6 +721,29 @@ public class WorldTreeRootInteraction : MonoBehaviour
             Debug.Log("[WorldTreeRootInteraction] Ascension complete! Loading " + endSceneName + "...");
             SceneManager.LoadScene(endSceneName);
         }
+    }
+
+    private void PlayFloatingAnimation()
+    {
+        if (playerAnimator == null && playerRootObject != null)
+        {
+            playerAnimator = playerRootObject.GetComponentInChildren<Animator>(true);
+        }
+
+        if (playerAnimator == null)
+        {
+            Debug.LogWarning("[WorldTreeRootInteraction] ไม่พบ Animator ของผู้เล่น จึงเล่นท่า Floating ไม่ได้");
+            return;
+        }
+
+        int floatingStateHash = Animator.StringToHash("Base Layer.Floating");
+        if (!playerAnimator.HasState(0, floatingStateHash))
+        {
+            Debug.LogWarning("[WorldTreeRootInteraction] ไม่พบสถานะ Base Layer.Floating ใน Animator Controller ของผู้เล่น");
+            return;
+        }
+
+        playerAnimator.Play(floatingStateHash, 0, 0f);
     }
 
     private void OnDestroy()

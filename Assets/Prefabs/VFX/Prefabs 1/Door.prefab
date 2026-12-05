@@ -241,3 +241,6 @@ MonoBehaviour:
   doorPanel: {fileID: 2518466244034795752}
   openAngle: -90
   openSpeed: 3.5
+  doorOpenSfx: {fileID: 8300000, guid: c4dfad6269ca9fb49abccffbf2d95ab8, type: 3}
+  doorSlideSfx: {fileID: 8300000, guid: 5640714a371f1064fb1a6362f8ade5f3, type: 3}
+  doorSlideSoundDelay: 0.12

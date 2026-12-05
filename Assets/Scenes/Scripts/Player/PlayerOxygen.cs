@@ -25,6 +25,12 @@ public class PlayerOxygen : MonoBehaviour
     [SerializeField]
     private float regenTickInterval = 0.5f;
 
+    [Header("Oxygen Healing Audio")]
+    [SerializeField]
+    private AudioClip oxygenHealingClip;
+    [SerializeField, Range(0f, 1f)]
+    private float oxygenHealingVolume = 1f;
+
     [Header("Low Oxygen Audio")]
     [SerializeField]
     private AudioClip lowOxygenPantingClip;
@@ -38,6 +44,7 @@ public class PlayerOxygen : MonoBehaviour
     private float pantingVolumeDuringHeartbeat = 0.35f;
     private AudioSource lowOxygenAudioSource;
     private AudioSource criticalOxygenAudioSource;
+    private AudioSource oxygenHealingAudioSource;
     private float lowOxygenAudioDefaultVolume = 1f;
     private bool lowOxygenAudioEnabled = true;
 
@@ -182,6 +189,7 @@ public class PlayerOxygen : MonoBehaviour
     {
         if (!safe)
         {
+            StopOxygenHealingAudio();
             oxygenRegenSuppressedUntilSafeZoneExit = false;
         }
 
@@ -207,6 +215,11 @@ public class PlayerOxygen : MonoBehaviour
     public void SetOxygenRegenSuppressedUntilSafeZoneExit(bool suppressed)
     {
         oxygenRegenSuppressedUntilSafeZoneExit = suppressed;
+
+        if (suppressed)
+        {
+            StopOxygenHealingAudio();
+        }
 
         if (oxygenRoutine != null)
         {
@@ -238,19 +251,74 @@ public class PlayerOxygen : MonoBehaviour
 
     private IEnumerator RegenRoutine()
     {
+        bool healingAudioStarted = false;
+
         while (isInSafeZone)
         {
             if (currentOxygen < maxOxygen)
             {
+                if (!healingAudioStarted)
+                {
+                    PlayOxygenHealingAudio();
+                    healingAudioStarted = true;
+                }
+
                 currentOxygen += regenPerTick;
                 currentOxygen = Mathf.Clamp(currentOxygen, 0, maxOxygen);
                 onOxygenChanged?.Invoke(currentOxygen, maxOxygen);
                 UpdateLowOxygenAudio();
                 UpdateLowOxygenMovement();
                 UpdatePostProcessing();
+
+                if (currentOxygen >= maxOxygen)
+                {
+                    StopOxygenHealingAudio();
+                    healingAudioStarted = false;
+                }
+            }
+            else
+            {
+                StopOxygenHealingAudio();
+                healingAudioStarted = false;
             }
             yield return new WaitForSeconds(regenTickInterval);
         }
+
+        StopOxygenHealingAudio();
+    }
+
+    private void PlayOxygenHealingAudio()
+    {
+        if (oxygenHealingClip == null) return;
+
+        if (oxygenHealingAudioSource == null)
+        {
+            oxygenHealingAudioSource = gameObject.AddComponent<AudioSource>();
+            oxygenHealingAudioSource.playOnAwake = false;
+            oxygenHealingAudioSource.spatialBlend = lowOxygenAudioSource != null
+                ? lowOxygenAudioSource.spatialBlend
+                : 0f;
+            oxygenHealingAudioSource.outputAudioMixerGroup = lowOxygenAudioSource != null
+                ? lowOxygenAudioSource.outputAudioMixerGroup
+                : null;
+        }
+
+        if (oxygenHealingAudioSource.isPlaying && oxygenHealingAudioSource.clip == oxygenHealingClip) return;
+
+        AudioManager.Instance?.RouteSourceToSfx(oxygenHealingAudioSource);
+        oxygenHealingAudioSource.Stop();
+        oxygenHealingAudioSource.clip = oxygenHealingClip;
+        oxygenHealingAudioSource.loop = false;
+        oxygenHealingAudioSource.volume = oxygenHealingVolume;
+        oxygenHealingAudioSource.Play();
+    }
+
+    private void StopOxygenHealingAudio()
+    {
+        if (oxygenHealingAudioSource == null) return;
+
+        oxygenHealingAudioSource.Stop();
+        oxygenHealingAudioSource.clip = null;
     }
 
     /// <summary>
@@ -285,6 +353,7 @@ public class PlayerOxygen : MonoBehaviour
         }
 
         StopLowOxygenAudio();
+        StopOxygenHealingAudio();
         onOxygenDepleted?.Invoke();
 
         // เปลี่ยนสถานะตัวละครเป็น Dead และหยุดแรงเคลื่อนที่ทันที
@@ -349,6 +418,10 @@ public class PlayerOxygen : MonoBehaviour
     public void SetOxygen(int value)
     {
         currentOxygen = Mathf.Clamp(value, 0, maxOxygen);
+        if (currentOxygen >= maxOxygen)
+        {
+            StopOxygenHealingAudio();
+        }
         if (currentOxygen > 0)
         {
             gameOverTriggered = false;
@@ -495,6 +568,8 @@ public class PlayerOxygen : MonoBehaviour
         isOxygenFrozen = frozen;
         if (frozen)
         {
+            StopOxygenHealingAudio();
+
             if (oxygenRoutine != null)
             {
                 StopCoroutine(oxygenRoutine);

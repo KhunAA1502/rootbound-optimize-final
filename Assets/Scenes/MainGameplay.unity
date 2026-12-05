@@ -43565,6 +43565,10 @@ PrefabInstance:
       value: Chest_6
       objectReference: {fileID: 0}
     - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
+      propertyPath: openSound
+      value: 
+      objectReference: {fileID: 8300000, guid: c4dfad6269ca9fb49abccffbf2d95ab8, type: 3}
+    - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
       propertyPath: rewardItem
       value: 
       objectReference: {fileID: 11400000, guid: afeb97bd9bb7ca1438902f754ea22ef2, type: 2}
@@ -43572,6 +43576,10 @@ PrefabInstance:
       propertyPath: audioSource
       value: 
       objectReference: {fileID: 649307045}
+    - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
+      propertyPath: fanfareSound
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
       propertyPath: keyRiseHeight
       value: 0.2
@@ -104757,7 +104765,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 1e014cef6fb8f5d4da77c8a964f4d0dc, type: 3}
+  m_Resource: {fileID: 8300000, guid: 4ff6277fa65c40d43b4d3b1f3663c480, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -137591,7 +137599,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 1e014cef6fb8f5d4da77c8a964f4d0dc, type: 3}
+  m_Resource: {fileID: 8300000, guid: 4ff6277fa65c40d43b4d3b1f3663c480, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -148124,7 +148132,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 1e014cef6fb8f5d4da77c8a964f4d0dc, type: 3}
+  m_Resource: {fileID: 8300000, guid: 4ff6277fa65c40d43b4d3b1f3663c480, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -202041,7 +202049,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 1e014cef6fb8f5d4da77c8a964f4d0dc, type: 3}
+  m_Resource: {fileID: 8300000, guid: 4ff6277fa65c40d43b4d3b1f3663c480, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -281407,6 +281415,10 @@ PrefabInstance:
       value: Chest_3
       objectReference: {fileID: 0}
     - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
+      propertyPath: openSound
+      value: 
+      objectReference: {fileID: 8300000, guid: c4dfad6269ca9fb49abccffbf2d95ab8, type: 3}
+    - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
       propertyPath: rewardItem
       value: 
       objectReference: {fileID: 11400000, guid: afeb97bd9bb7ca1438902f754ea22ef2, type: 2}
@@ -281414,6 +281426,10 @@ PrefabInstance:
       propertyPath: audioSource
       value: 
       objectReference: {fileID: 695746677}
+    - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
+      propertyPath: fanfareSound
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
       propertyPath: keyRiseHeight
       value: 0.2
@@ -323081,6 +323097,10 @@ PrefabInstance:
       value: Chest_0
       objectReference: {fileID: 0}
     - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
+      propertyPath: openSound
+      value: 
+      objectReference: {fileID: 8300000, guid: c4dfad6269ca9fb49abccffbf2d95ab8, type: 3}
+    - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
       propertyPath: rewardItem
       value: 
       objectReference: {fileID: 11400000, guid: 5e70f2f338d6c194bb6e797cd8bb6845, type: 2}
@@ -323088,6 +323108,10 @@ PrefabInstance:
       propertyPath: audioSource
       value: 
       objectReference: {fileID: 754110301}
+    - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
+      propertyPath: fanfareSound
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
       propertyPath: keyRiseHeight
       value: 0.2
@@ -332970,7 +332994,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 1e014cef6fb8f5d4da77c8a964f4d0dc, type: 3}
+  m_Resource: {fileID: 8300000, guid: 4ff6277fa65c40d43b4d3b1f3663c480, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -368746,6 +368770,10 @@ PrefabInstance:
     - target: {fileID: 1294748417598992688, guid: a2583b79872ea924fa7f30dfe17e6a54, type: 3}
       propertyPath: stalactiteID
       value: Stalactites_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1934648188811865039, guid: a2583b79872ea924fa7f30dfe17e6a54, type: 3}
+      propertyPath: damageAmount
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 6082413021554271059, guid: a2583b79872ea924fa7f30dfe17e6a54, type: 3}
       propertyPath: m_Name
@@ -410781,7 +410809,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 1e014cef6fb8f5d4da77c8a964f4d0dc, type: 3}
+  m_Resource: {fileID: 8300000, guid: 4ff6277fa65c40d43b4d3b1f3663c480, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -417155,6 +417183,10 @@ PrefabInstance:
       value: Chest_9
       objectReference: {fileID: 0}
     - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
+      propertyPath: openSound
+      value: 
+      objectReference: {fileID: 8300000, guid: c4dfad6269ca9fb49abccffbf2d95ab8, type: 3}
+    - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
       propertyPath: rewardItem
       value: 
       objectReference: {fileID: 11400000, guid: afeb97bd9bb7ca1438902f754ea22ef2, type: 2}
@@ -417162,6 +417194,10 @@ PrefabInstance:
       propertyPath: audioSource
       value: 
       objectReference: {fileID: 1580016698}
+    - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
+      propertyPath: fanfareSound
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
       propertyPath: keyRiseHeight
       value: 0.2
@@ -426898,6 +426934,10 @@ PrefabInstance:
       value: Chest_5
       objectReference: {fileID: 0}
     - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
+      propertyPath: openSound
+      value: 
+      objectReference: {fileID: 8300000, guid: c4dfad6269ca9fb49abccffbf2d95ab8, type: 3}
+    - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
       propertyPath: rewardItem
       value: 
       objectReference: {fileID: 11400000, guid: afeb97bd9bb7ca1438902f754ea22ef2, type: 2}
@@ -426905,6 +426945,10 @@ PrefabInstance:
       propertyPath: audioSource
       value: 
       objectReference: {fileID: 1002733495}
+    - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
+      propertyPath: fanfareSound
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
       propertyPath: keyRiseHeight
       value: 0.2
@@ -469369,7 +469413,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 1e014cef6fb8f5d4da77c8a964f4d0dc, type: 3}
+  m_Resource: {fileID: 8300000, guid: 4ff6277fa65c40d43b4d3b1f3663c480, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -544187,6 +544231,10 @@ PrefabInstance:
       value: Chest_8
       objectReference: {fileID: 0}
     - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
+      propertyPath: openSound
+      value: 
+      objectReference: {fileID: 8300000, guid: c4dfad6269ca9fb49abccffbf2d95ab8, type: 3}
+    - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
       propertyPath: rewardItem
       value: 
       objectReference: {fileID: 11400000, guid: afeb97bd9bb7ca1438902f754ea22ef2, type: 2}
@@ -544194,6 +544242,10 @@ PrefabInstance:
       propertyPath: audioSource
       value: 
       objectReference: {fileID: 1532227291}
+    - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
+      propertyPath: fanfareSound
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
       propertyPath: keyRiseHeight
       value: 0.2
@@ -550357,7 +550409,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 1e014cef6fb8f5d4da77c8a964f4d0dc, type: 3}
+  m_Resource: {fileID: 8300000, guid: 4ff6277fa65c40d43b4d3b1f3663c480, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -565655,7 +565707,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 1e014cef6fb8f5d4da77c8a964f4d0dc, type: 3}
+  m_Resource: {fileID: 8300000, guid: 4ff6277fa65c40d43b4d3b1f3663c480, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -568389,7 +568441,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 1e014cef6fb8f5d4da77c8a964f4d0dc, type: 3}
+  m_Resource: {fileID: 8300000, guid: 4ff6277fa65c40d43b4d3b1f3663c480, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -608721,6 +608773,10 @@ PrefabInstance:
       value: Chest_4
       objectReference: {fileID: 0}
     - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
+      propertyPath: openSound
+      value: 
+      objectReference: {fileID: 8300000, guid: c4dfad6269ca9fb49abccffbf2d95ab8, type: 3}
+    - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
       propertyPath: rewardItem
       value: 
       objectReference: {fileID: 11400000, guid: afeb97bd9bb7ca1438902f754ea22ef2, type: 2}
@@ -608728,6 +608784,10 @@ PrefabInstance:
       propertyPath: audioSource
       value: 
       objectReference: {fileID: 1457466127}
+    - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
+      propertyPath: fanfareSound
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
       propertyPath: keyRiseHeight
       value: 0.2
@@ -738160,7 +738220,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 1e014cef6fb8f5d4da77c8a964f4d0dc, type: 3}
+  m_Resource: {fileID: 8300000, guid: 4ff6277fa65c40d43b4d3b1f3663c480, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -798326,6 +798386,10 @@ PrefabInstance:
       value: Chest_2
       objectReference: {fileID: 0}
     - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
+      propertyPath: openSound
+      value: 
+      objectReference: {fileID: 8300000, guid: c4dfad6269ca9fb49abccffbf2d95ab8, type: 3}
+    - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
       propertyPath: rewardItem
       value: 
       objectReference: {fileID: 11400000, guid: afeb97bd9bb7ca1438902f754ea22ef2, type: 2}
@@ -798333,6 +798397,10 @@ PrefabInstance:
       propertyPath: audioSource
       value: 
       objectReference: {fileID: 1470962656}
+    - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
+      propertyPath: fanfareSound
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
       propertyPath: keyRiseHeight
       value: 0.2
@@ -837153,6 +837221,10 @@ PrefabInstance:
       value: Chest_7
       objectReference: {fileID: 0}
     - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
+      propertyPath: openSound
+      value: 
+      objectReference: {fileID: 8300000, guid: c4dfad6269ca9fb49abccffbf2d95ab8, type: 3}
+    - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
       propertyPath: rewardItem
       value: 
       objectReference: {fileID: 11400000, guid: afeb97bd9bb7ca1438902f754ea22ef2, type: 2}
@@ -837160,6 +837232,10 @@ PrefabInstance:
       propertyPath: audioSource
       value: 
       objectReference: {fileID: 2014378257}
+    - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
+      propertyPath: fanfareSound
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
       propertyPath: keyRiseHeight
       value: 0.2
@@ -887871,8 +887947,10 @@ MonoBehaviour:
   interactionTrigger: {fileID: 2137088950}
   requiredKeyName: 
   consumeKeyOnUse: 1
-  keyUnlockSfx: {fileID: 8300000, guid: cd146c4f38a0c6a48a73535b1ce2bbd4, type: 3}
-  doorOpenSfx: {fileID: 0}
+  keyUnlockSfx: {fileID: 0}
+  doorOpenSfx: {fileID: 8300000, guid: c4dfad6269ca9fb49abccffbf2d95ab8, type: 3}
+  doorSlideSfx: {fileID: 8300000, guid: 5640714a371f1064fb1a6362f8ade5f3, type: 3}
+  doorSlideSoundDelay: 0.12
   triggerWinOnOpen: 0
   winUIDelay: 1.2
   promptObject: {fileID: 273883576}
@@ -890272,6 +890350,10 @@ PrefabInstance:
       value: Chest_1
       objectReference: {fileID: 0}
     - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
+      propertyPath: openSound
+      value: 
+      objectReference: {fileID: 8300000, guid: c4dfad6269ca9fb49abccffbf2d95ab8, type: 3}
+    - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
       propertyPath: rewardItem
       value: 
       objectReference: {fileID: 11400000, guid: afeb97bd9bb7ca1438902f754ea22ef2, type: 2}
@@ -890279,6 +890361,10 @@ PrefabInstance:
       propertyPath: audioSource
       value: 
       objectReference: {fileID: 705894225}
+    - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
+      propertyPath: fanfareSound
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 3179111988016083072, guid: ce538d55aea440445aea64e624b1d6b8, type: 3}
       propertyPath: keyRiseHeight
       value: 0.2
