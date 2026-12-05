@@ -220194,7 +220194,7 @@ PrefabInstance:
     - target: {fileID: 3722935143760919988, guid: 0cf3a34530b63dd4fb7041e140f4a871, type: 3}
       propertyPath: hurtSound
       value: 
-      objectReference: {fileID: 8300000, guid: 9495156564543cf4c939ccc4ce5128a9, type: 3}
+      objectReference: {fileID: 8300000, guid: 571bbd3243abb794a921a0aef4dcad77, type: 3}
     - target: {fileID: 3722935143760919988, guid: 0cf3a34530b63dd4fb7041e140f4a871, type: 3}
       propertyPath: currentHealth
       value: 100
