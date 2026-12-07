@@ -4,6 +4,7 @@ using UnityEngine;
 public class BgmZoneTrigger : MonoBehaviour
 {
     [SerializeField] private AudioClip bgmClip;
+    [SerializeField, Range(0f, 1f)] private float zoneVolume = 1f;
 
     private void Start()
     {
@@ -22,6 +23,6 @@ public class BgmZoneTrigger : MonoBehaviour
             return;
         }
 
-        AudioManager.Instance.PlayBGM(bgmClip);
+        AudioManager.Instance.PlayBGM(bgmClip, zoneVolume);
     }
 }

@@ -120213,6 +120213,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BgmZoneTrigger
   bgmClip: {fileID: 8300000, guid: 600c946ee4d63f94b8e14ba6707721d5, type: 3}
+  zoneVolume: 0.5
 --- !u!65 &290108532
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -208956,6 +208957,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BgmZoneTrigger
   bgmClip: {fileID: 8300000, guid: 97c1917754a57c649b67b0f078bff3c6, type: 3}
+  zoneVolume: 0.5
 --- !u!65 &492614682
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -230533,6 +230535,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BgmZoneTrigger
   bgmClip: {fileID: 8300000, guid: 0a34d91154ef4eb41bf9d38a0b4b613b, type: 3}
+  zoneVolume: 1
 --- !u!65 &543075496
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -885350,6 +885353,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BgmZoneTrigger
   bgmClip: {fileID: 8300000, guid: 97c1917754a57c649b67b0f078bff3c6, type: 3}
+  zoneVolume: 0.5
 --- !u!65 &2127603033
 BoxCollider:
   m_ObjectHideFlags: 0

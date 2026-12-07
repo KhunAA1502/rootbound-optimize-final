@@ -19,6 +19,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioSource[] sfxSources;
 
     private Coroutine bgmPlaybackCoroutine;
+    private float bgmDefaultVolume = 1f;
     private float bgmTargetVolume = 1f;
 
     private const string MasterParam = "MasterVolume";
@@ -40,7 +41,10 @@ public class AudioManager : MonoBehaviour
         }
 
         if (bgmSource != null)
-            bgmTargetVolume = bgmSource.volume;
+        {
+            bgmDefaultVolume = bgmSource.volume;
+            bgmTargetVolume = bgmDefaultVolume;
+        }
 
         LoadVolumeSettings();
     }
@@ -99,7 +103,7 @@ public class AudioManager : MonoBehaviour
         RouteSources();
     }
 
-    public void PlayBGM(AudioClip clip)
+    public void PlayBGM(AudioClip clip, float zoneVolume = 1f)
     {
         if (clip == null)
         {
@@ -117,15 +121,26 @@ public class AudioManager : MonoBehaviour
         {
             StopCoroutine(bgmPlaybackCoroutine);
             bgmPlaybackCoroutine = null;
-            bgmSource.volume = bgmTargetVolume;
+            if (bgmSource.isPlaying)
+                bgmSource.volume = bgmTargetVolume;
         }
 
-        if (bgmSource.clip == clip && bgmSource.isPlaying) return;
+        float targetVolume = bgmDefaultVolume * Mathf.Clamp01(zoneVolume);
+        if (bgmSource.clip == clip && bgmSource.isPlaying)
+        {
+            if (!Mathf.Approximately(bgmTargetVolume, targetVolume))
+            {
+                bgmTargetVolume = targetVolume;
+                bgmPlaybackCoroutine = StartCoroutine(FadeBGMSource(targetVolume));
+            }
 
-        bgmPlaybackCoroutine = StartCoroutine(PlayBGMWhenLoaded(clip));
+            return;
+        }
+
+        bgmPlaybackCoroutine = StartCoroutine(PlayBGMWhenLoaded(clip, targetVolume));
     }
 
-    private IEnumerator PlayBGMWhenLoaded(AudioClip clip)
+    private IEnumerator PlayBGMWhenLoaded(AudioClip clip, float targetVolume)
     {
         if (clip.loadState == AudioDataLoadState.Unloaded)
             clip.LoadAudioData();
@@ -147,9 +162,10 @@ public class AudioManager : MonoBehaviour
         bgmSource.Stop();
         bgmSource.clip = clip;
         bgmSource.loop = true;
+        bgmTargetVolume = targetVolume;
         bgmSource.volume = 0f;
         bgmSource.Play();
-        yield return FadeBGMSource(bgmTargetVolume);
+        yield return FadeBGMSource(targetVolume);
         bgmPlaybackCoroutine = null;
     }
 
