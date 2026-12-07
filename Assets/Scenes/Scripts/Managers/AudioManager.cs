@@ -13,11 +13,13 @@ public class AudioManager : MonoBehaviour
 
     [Header("BGM Settings")]
     [SerializeField] private AudioSource bgmSource;
+    [SerializeField, Min(0f)] private float bgmFadeDuration = 0.5f;
 
     [Header("SFX Sources (Multiple Support)")]
     [SerializeField] private AudioSource[] sfxSources;
 
     private Coroutine bgmPlaybackCoroutine;
+    private float bgmTargetVolume = 1f;
 
     private const string MasterParam = "MasterVolume";
     private const string BgmParam = "BGMVolume";
@@ -36,6 +38,9 @@ public class AudioManager : MonoBehaviour
             Destroy(gameObject);
             return;
         }
+
+        if (bgmSource != null)
+            bgmTargetVolume = bgmSource.volume;
 
         LoadVolumeSettings();
     }
@@ -112,6 +117,7 @@ public class AudioManager : MonoBehaviour
         {
             StopCoroutine(bgmPlaybackCoroutine);
             bgmPlaybackCoroutine = null;
+            bgmSource.volume = bgmTargetVolume;
         }
 
         if (bgmSource.clip == clip && bgmSource.isPlaying) return;
@@ -134,12 +140,37 @@ public class AudioManager : MonoBehaviour
             yield break;
         }
 
+        if (bgmSource.isPlaying)
+            yield return FadeBGMSource(0f);
+
         RouteSourceToBgm(bgmSource);
         bgmSource.Stop();
         bgmSource.clip = clip;
         bgmSource.loop = true;
+        bgmSource.volume = 0f;
         bgmSource.Play();
+        yield return FadeBGMSource(bgmTargetVolume);
         bgmPlaybackCoroutine = null;
+    }
+
+    private IEnumerator FadeBGMSource(float targetVolume)
+    {
+        float startVolume = bgmSource.volume;
+        if (bgmFadeDuration <= 0f)
+        {
+            bgmSource.volume = targetVolume;
+            yield break;
+        }
+
+        float elapsed = 0f;
+        while (elapsed < bgmFadeDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            bgmSource.volume = Mathf.Lerp(startVolume, targetVolume, elapsed / bgmFadeDuration);
+            yield return null;
+        }
+
+        bgmSource.volume = targetVolume;
     }
 
     public void PlaySfxClipAtPoint(AudioClip clip, Vector3 position, float volume = 1f)

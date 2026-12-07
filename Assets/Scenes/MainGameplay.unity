@@ -812016,6 +812016,7 @@ MonoBehaviour:
   bgmMixerGroup: {fileID: 3384414578695386446, guid: f9f5544ff936cb04890a6418f803301b, type: 2}
   sfxMixerGroup: {fileID: -6957029460345437624, guid: f9f5544ff936cb04890a6418f803301b, type: 2}
   bgmSource: {fileID: 517078481}
+  bgmFadeDuration: 2.5
   sfxSources: []
 --- !u!4 &1957970875
 Transform:
