@@ -140,17 +140,14 @@ public class QuestManager : MonoBehaviour
             if (doorUnlocked)
             {
                 questDescText.text = LocalizationManager.Instance.Get("quest_door_unlocked");
-                questDescText.color = new Color(1f, 0.85f, 0.2f); // Gold
             }
             else if (hasKey)
             {
                 questDescText.text = LocalizationManager.Instance.Get("quest_key_collected");
-                questDescText.color = new Color(0.3f, 0.85f, 0.3f); // Green
             }
             else
             {
                 questDescText.text = LocalizationManager.Instance.Get("quest_collect_key");
-                questDescText.color = Color.white;
             }
         }
     }

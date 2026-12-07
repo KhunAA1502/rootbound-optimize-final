@@ -698,13 +698,13 @@ public class LocalizationManager : MonoBehaviour
         // 8. GAME OVER UI
         // ══════════════════════════════════════════════════════════════════════
         AddKey("gameover_badge",
-            th: "G A M E   O V E R",
-            en: "G A M E   O V E R",
+            th: "GAME   OVER",
+            en: "GAME   OVER",
             zh: "游 戏 结 束");
 
         AddKey("gameover_title",
-            th: "G A M E   O V E R",
-            en: "G A M E   O V E R",
+            th: "GAME   OVER",
+            en: "GAME   OVER",
             zh: "游 戏 结 束");
 
         AddKey("gameover_subtitle",
@@ -804,9 +804,9 @@ public class LocalizationManager : MonoBehaviour
         // 10. LOADING SCREEN
         // ══════════════════════════════════════════════════════════════════════
         AddKey("load_guide_spirit_name",
-            th: "~ <color=#FFEAA7><b>LUMI (ลูมิ)</b></color> ~\n<size=17><color=#9AE6B4>ภูติแห่งแสงนำทาง (Guide Spirit)</color></size>",
-            en: "~ <color=#FFEAA7><b>LUMI</b></color> ~\n<size=17><color=#9AE6B4>Guide Spirit</color></size>",
-            zh: "~ <color=#FFEAA7><b>露米 (LUMI)</b></color> ~\n<size=17><color=#9AE6B4>引路光之精灵</color></size>");
+            th: "~ <color=#006400><b>LUMI (ลูมิ)</b></color> ~\n<size=17><color=#3A2212>ภูติแห่งแสงนำทาง (Guide Spirit)</color></size>",
+            en: "~ <color=#006400><b>LUMI</b></color> ~\n<size=17><color=#3A2212>Guide Spirit</color></size>",
+            zh: "~ <color=#006400><b>露米 (LUMI)</b></color> ~\n<size=17><color=#3A2212>引路光之精灵</color></size>");
 
         AddKey("load_guide_tag",
             th: "เป้าหมายของเกม :",
