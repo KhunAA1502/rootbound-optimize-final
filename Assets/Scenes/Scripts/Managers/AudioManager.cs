@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Audio;
 
@@ -15,6 +16,8 @@ public class AudioManager : MonoBehaviour
 
     [Header("SFX Sources (Multiple Support)")]
     [SerializeField] private AudioSource[] sfxSources;
+
+    private Coroutine bgmPlaybackCoroutine;
 
     private const string MasterParam = "MasterVolume";
     private const string BgmParam = "BGMVolume";
@@ -89,6 +92,54 @@ public class AudioManager : MonoBehaviour
     {
         ResolveMixerGroups();
         RouteSources();
+    }
+
+    public void PlayBGM(AudioClip clip)
+    {
+        if (clip == null)
+        {
+            Debug.LogWarning("[AudioManager] Cannot play BGM because the clip is missing.");
+            return;
+        }
+
+        if (bgmSource == null)
+        {
+            Debug.LogWarning("[AudioManager] Cannot play BGM because no BGM AudioSource is assigned.");
+            return;
+        }
+
+        if (bgmPlaybackCoroutine != null)
+        {
+            StopCoroutine(bgmPlaybackCoroutine);
+            bgmPlaybackCoroutine = null;
+        }
+
+        if (bgmSource.clip == clip && bgmSource.isPlaying) return;
+
+        bgmPlaybackCoroutine = StartCoroutine(PlayBGMWhenLoaded(clip));
+    }
+
+    private IEnumerator PlayBGMWhenLoaded(AudioClip clip)
+    {
+        if (clip.loadState == AudioDataLoadState.Unloaded)
+            clip.LoadAudioData();
+
+        while (clip.loadState == AudioDataLoadState.Loading)
+            yield return null;
+
+        if (clip.loadState != AudioDataLoadState.Loaded)
+        {
+            Debug.LogWarning($"[AudioManager] BGM '{clip.name}' failed to load.");
+            bgmPlaybackCoroutine = null;
+            yield break;
+        }
+
+        RouteSourceToBgm(bgmSource);
+        bgmSource.Stop();
+        bgmSource.clip = clip;
+        bgmSource.loop = true;
+        bgmSource.Play();
+        bgmPlaybackCoroutine = null;
     }
 
     public void PlaySfxClipAtPoint(AudioClip clip, Vector3 position, float volume = 1f)
