@@ -142,17 +142,20 @@ public class AudioManager : MonoBehaviour
 
     private IEnumerator PlayBGMWhenLoaded(AudioClip clip, float targetVolume)
     {
-        if (clip.loadState == AudioDataLoadState.Unloaded)
-            clip.LoadAudioData();
-
-        while (clip.loadState == AudioDataLoadState.Loading)
-            yield return null;
-
-        if (clip.loadState != AudioDataLoadState.Loaded)
+        if (clip.loadType != AudioClipLoadType.Streaming)
         {
-            Debug.LogWarning($"[AudioManager] BGM '{clip.name}' failed to load.");
-            bgmPlaybackCoroutine = null;
-            yield break;
+            if (clip.loadState == AudioDataLoadState.Unloaded)
+                clip.LoadAudioData();
+
+            while (clip.loadState == AudioDataLoadState.Loading)
+                yield return null;
+
+            if (clip.loadState != AudioDataLoadState.Loaded)
+            {
+                Debug.LogWarning($"[AudioManager] BGM '{clip.name}' failed to load.");
+                bgmPlaybackCoroutine = null;
+                yield break;
+            }
         }
 
         if (bgmSource.isPlaying)

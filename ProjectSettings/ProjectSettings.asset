@@ -305,17 +305,17 @@ PlayerSettings:
   - m_BuildTarget: Standalone
     m_Icons:
     - serializedVersion: 2
-      m_Icon: {fileID: 2800000, guid: fda561d07c1b6e84e841422e532595c3, type: 3}
+      m_Icon: {fileID: 2800000, guid: 1bda997dcf110ab42bf29503279a757c, type: 3}
       m_Width: 1024
       m_Height: 1024
       m_Kind: 0
     - serializedVersion: 2
-      m_Icon: {fileID: 2800000, guid: fda561d07c1b6e84e841422e532595c3, type: 3}
+      m_Icon: {fileID: 2800000, guid: 1bda997dcf110ab42bf29503279a757c, type: 3}
       m_Width: 512
       m_Height: 512
       m_Kind: 0
     - serializedVersion: 2
-      m_Icon: {fileID: 0}
+      m_Icon: {fileID: 2800000, guid: 1bda997dcf110ab42bf29503279a757c, type: 3}
       m_Width: 256
       m_Height: 256
       m_Kind: 0

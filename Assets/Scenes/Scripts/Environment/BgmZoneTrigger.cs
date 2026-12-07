@@ -8,7 +8,9 @@ public class BgmZoneTrigger : MonoBehaviour
 
     private void Start()
     {
-        if (bgmClip != null && bgmClip.loadState == AudioDataLoadState.Unloaded)
+        if (bgmClip != null
+            && bgmClip.loadType != AudioClipLoadType.Streaming
+            && bgmClip.loadState == AudioDataLoadState.Unloaded)
             bgmClip.LoadAudioData();
     }
 

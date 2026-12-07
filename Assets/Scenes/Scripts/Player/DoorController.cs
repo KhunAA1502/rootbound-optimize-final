@@ -81,6 +81,7 @@ public class DoorController : MonoBehaviour
         InitializeDoors();
         InitializeAudio();
         SetupFloatingPrompt();
+
         if (promptKeyIcon != null)
         {
             keyboardPromptKeySprite = promptKeyIcon.sprite;
@@ -259,7 +260,6 @@ public class DoorController : MonoBehaviour
 #endif
         promptTextTMP.fontSize = 28f;
         promptTextTMP.alignment = TextAlignmentOptions.MidlineLeft;
-        promptTextTMP.color = new Color(1f, 0.92f, 0.65f);
         promptTextTMP.text = "กด [E] เพื่อเปิดประตู";
 
         RectTransform textRect = textGO.GetComponent<RectTransform>();
@@ -322,25 +322,27 @@ public class DoorController : MonoBehaviour
             if (hasKey)
             {
                 promptTextTMP.text = GetDoorOpenPromptText();
-                promptTextTMP.color = new Color(1f, 0.95f, 0.7f);
                 UpdatePromptKeyIcon(true);
             }
             else
             {
-                promptTextTMP.text = LocalizationManager.Instance != null ? LocalizationManager.Instance.Get("door_prompt_locked") : "<color=#FFAA77>ประตูล็อคแน่นหนา (ต้องหากุญแจก่อน)</color>";
-                promptTextTMP.color = new Color(1f, 0.7f, 0.5f);
+                string lockedText = LocalizationManager.Instance != null
+                    ? LocalizationManager.Instance.Get("door_prompt_locked")
+                    : "<color=#FFAA77>ประตูล็อคแน่นหนา (ต้องหากุญแจก่อน)</color>";
+                promptTextTMP.text = StripColorTags(lockedText);
                 UpdatePromptKeyIcon(false);
             }
         }
 
         if (promptTextLegacy != null)
         {
-            promptTextLegacy.text = hasKey 
+            string promptText = hasKey
                 ? InputSystemInput.FormatControllerPromptTextForLegacyUI(
                     LocalizationManager.Instance != null
                         ? LocalizationManager.Instance.Get("door_prompt_open")
                         : "กด [E] เพื่อเปิดประตู")
                 : (LocalizationManager.Instance != null ? LocalizationManager.Instance.Get("door_prompt_locked") : "ประตูล็อคแน่นหนา (ต้องหากุญแจก่อน)");
+            promptTextLegacy.text = StripColorTags(promptText);
         }
     }
 
@@ -352,13 +354,30 @@ public class DoorController : MonoBehaviour
         if (!InputSystemInput.IsControllerInputActive ||
             InputSystemInput.GetControllerPromptSprite(InputSystemInput.PromptAction.Interact) == null)
         {
-            return text;
+            return StripColorTags(text);
         }
 
-        int buttonMarkupEnd = text.IndexOf("</color>");
+        int buttonMarkupEnd = text.IndexOf("</color>", System.StringComparison.OrdinalIgnoreCase);
         return buttonMarkupEnd >= 0
             ? text.Substring(buttonMarkupEnd + "</color>".Length).TrimStart()
-            : text;
+            : StripColorTags(text);
+    }
+
+    private static string StripColorTags(string text)
+    {
+        const string openingTag = "<color=";
+        const string closingTag = "</color>";
+        int colorTagStart = text.IndexOf(openingTag, System.StringComparison.OrdinalIgnoreCase);
+        while (colorTagStart >= 0)
+        {
+            int colorTagEnd = text.IndexOf('>', colorTagStart);
+            if (colorTagEnd < 0) break;
+
+            text = text.Remove(colorTagStart, colorTagEnd - colorTagStart + 1);
+            colorTagStart = text.IndexOf(openingTag, System.StringComparison.OrdinalIgnoreCase);
+        }
+
+        return text.Replace(closingTag, string.Empty);
     }
 
     private void UpdatePromptKeyIcon(bool hasKey)
@@ -583,12 +602,17 @@ public class DoorController : MonoBehaviour
 
         if (promptTextTMP != null)
         {
-            promptTextTMP.text = LocalizationManager.Instance != null ? LocalizationManager.Instance.Get("door_prompt_need_key") : "<color=#FF3333>ประตูล็อคแน่นหนา! ต้องใช้กุญแจ</color>";
+            string missingKeyText = LocalizationManager.Instance != null
+                ? LocalizationManager.Instance.Get("door_prompt_need_key")
+                : "<color=#FF3333>ประตูล็อคแน่นหนา! ต้องใช้กุญแจ</color>";
+            promptTextTMP.text = StripColorTags(missingKeyText);
         }
         if (promptTextLegacy != null)
         {
-            promptTextLegacy.text = LocalizationManager.Instance != null ? LocalizationManager.Instance.Get("door_prompt_need_key") : "ประตูล็อคแน่นหนา! ต้องใช้กุญแจ";
-            promptTextLegacy.color = Color.red;
+            string missingKeyText = LocalizationManager.Instance != null
+                ? LocalizationManager.Instance.Get("door_prompt_need_key")
+                : "ประตูล็อคแน่นหนา! ต้องใช้กุญแจ";
+            promptTextLegacy.text = StripColorTags(missingKeyText);
         }
         if (promptBgImage != null)
         {

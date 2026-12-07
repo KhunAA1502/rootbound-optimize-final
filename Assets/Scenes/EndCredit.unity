@@ -9942,7 +9942,7 @@ MonoBehaviour:
   scrollContent: {fileID: 2056230531}
   normalScrollSpeed: 60
   fastForwardMultiplier: 3.5
-  targetEndY: 3040
+  targetEndY: 3350
   scrollRect: {fileID: 1907544741}
   skipButton: {fileID: 1008303813}
   fastForwardIndicator: {fileID: 415820835}
