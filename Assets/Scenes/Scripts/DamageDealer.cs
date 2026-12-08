@@ -14,6 +14,8 @@ public class DamageDealer : MonoBehaviour
 
     private float spawnTime;
     private BoxCollider myCollider;
+    private PlayerHealth cachedPlayerHealth;
+    private Transform cachedPlayerRoot;
 
     public void SetHeavyHitReaction(bool heavy)
     {
@@ -48,7 +50,22 @@ public class DamageDealer : MonoBehaviour
     private void HandleDamage(Collider other)
     {
         GameObject target = other.gameObject;
-        PlayerHealth playerHealth = target.GetComponentInParent<PlayerHealth>();
+        Transform playerRoot = target.transform.root;
+        PlayerHealth playerHealth;
+
+        if (cachedPlayerHealth != null && cachedPlayerRoot == playerRoot)
+        {
+            playerHealth = cachedPlayerHealth;
+        }
+        else
+        {
+            playerHealth = target.GetComponentInParent<PlayerHealth>();
+            if (playerHealth != null)
+            {
+                cachedPlayerHealth = playerHealth;
+                cachedPlayerRoot = playerRoot;
+            }
+        }
 
         if (playerHealth != null)
         {
@@ -63,11 +80,6 @@ public class DamageDealer : MonoBehaviour
                     else
                         playerHealth.TakeDamage(damageAmount);
                     onHitPlayer?.Invoke();
-                    Debug.Log("[DamageDealer] ✅ หินเปิด Trigger ทับผู้เล่น ทำดาเมจสำเร็จ!");
-                }
-                else
-                {
-                    Debug.Log("[DamageDealer] 🛡️ ปิด Trigger อยู่: ชนบล็อกธรรมดา ไม่ทำดาเมจ");
                 }
             }
             else

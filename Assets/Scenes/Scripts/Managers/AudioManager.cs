@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 
@@ -18,9 +19,15 @@ public class AudioManager : MonoBehaviour
     [Header("SFX Sources (Multiple Support)")]
     [SerializeField] private AudioSource[] sfxSources;
 
+    [Header("Pooled SFX Sources")]
+    [SerializeField, Min(0)] private int prewarmedSfxSourceCount = 8;
+
     private Coroutine bgmPlaybackCoroutine;
     private float bgmDefaultVolume = 1f;
     private float bgmTargetVolume = 1f;
+    private readonly Stack<AudioSource> availableSfxSources = new Stack<AudioSource>();
+    private readonly List<AudioSource> activePooledSfxSources = new List<AudioSource>();
+    private readonly List<float> pooledSfxReleaseTimes = new List<float>();
 
     private const string MasterParam = "MasterVolume";
     private const string BgmParam = "BGMVolume";
@@ -47,6 +54,31 @@ public class AudioManager : MonoBehaviour
         }
 
         LoadVolumeSettings();
+
+        for (int i = 0; i < prewarmedSfxSourceCount; i++)
+        {
+            availableSfxSources.Push(CreatePooledSfxSource());
+        }
+    }
+
+    private void Update()
+    {
+        for (int i = activePooledSfxSources.Count - 1; i >= 0; i--)
+        {
+            if (Time.time < pooledSfxReleaseTimes[i]) continue;
+
+            AudioSource source = activePooledSfxSources[i];
+            source.Stop();
+            source.clip = null;
+            source.gameObject.SetActive(false);
+            availableSfxSources.Push(source);
+
+            int lastIndex = activePooledSfxSources.Count - 1;
+            activePooledSfxSources[i] = activePooledSfxSources[lastIndex];
+            activePooledSfxSources.RemoveAt(lastIndex);
+            pooledSfxReleaseTimes[i] = pooledSfxReleaseTimes[lastIndex];
+            pooledSfxReleaseTimes.RemoveAt(lastIndex);
+        }
     }
 
     public void LoadVolumeSettings()
@@ -197,15 +229,34 @@ public class AudioManager : MonoBehaviour
         if (clip == null) return;
 
         ResolveMixerGroups();
-        GameObject temporarySourceObject = new GameObject("Temporary SFX");
-        temporarySourceObject.transform.position = position;
-        AudioSource temporarySource = temporarySourceObject.AddComponent<AudioSource>();
-        temporarySource.clip = clip;
-        temporarySource.volume = volume;
-        temporarySource.spatialBlend = 1f;
-        temporarySource.outputAudioMixerGroup = sfxMixerGroup;
-        temporarySource.Play();
-        Destroy(temporarySourceObject, clip.length + 0.1f);
+        AudioSource source = availableSfxSources.Count > 0
+            ? availableSfxSources.Pop()
+            : CreatePooledSfxSource();
+
+        source.transform.position = position;
+        source.volume = volume;
+        source.clip = clip;
+        source.loop = false;
+        source.spatialBlend = 1f;
+        source.outputAudioMixerGroup = sfxMixerGroup;
+        source.gameObject.SetActive(true);
+        source.Play();
+
+        activePooledSfxSources.Add(source);
+        pooledSfxReleaseTimes.Add(Time.time + clip.length + 0.1f);
+    }
+
+    private AudioSource CreatePooledSfxSource()
+    {
+        GameObject sourceObject = new GameObject("Pooled SFX Source");
+        sourceObject.transform.SetParent(transform, false);
+
+        AudioSource source = sourceObject.AddComponent<AudioSource>();
+        source.playOnAwake = false;
+        source.spatialBlend = 1f;
+        source.outputAudioMixerGroup = sfxMixerGroup;
+        sourceObject.SetActive(false);
+        return source;
     }
 
     private void ResolveMixerGroups()
